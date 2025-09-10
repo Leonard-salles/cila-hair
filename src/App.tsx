@@ -1,10 +1,20 @@
-import { Button } from "@/components/ui/button"
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
+
+import { NavBar } from "./components/navbar/navbar"
+import { Home } from "./pages/home/home"
 
 function App() {
 
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center">
-      <Button>Click</Button>
+    <div>
+      <BrowserRouter>
+        <NavBar />
+        <div>
+          <Routes>
+            <Route path="/" element={<Home />} />
+          </Routes>
+        </div>
+      </BrowserRouter>
     </div>
   )
 }
