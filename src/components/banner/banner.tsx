@@ -1,21 +1,48 @@
-import { Button } from "../ui/button"
+import { MoveRight } from "lucide-react"
+import { ButtonIcon } from "../button-icon/button-icon"
 
 type BannerProps = {
-    title: string,
-    subTitle: string,
-    link: string,
-    image?: any
+  image?: any
 }
 
-export const Banner = ( { title, subTitle, link, image }: BannerProps ) => {
+export const Banner = ({ image }: BannerProps) => {
   return (
-    <div>
-        {image && <img src={image} alt="banner" className="w-full absolute bottom-0 right-23"  />}
-        <h1>{title}</h1>
-        <h3>{subTitle}</h3>
-        <Button>
-            <a href={link}>Agendar</a>
-        </Button>
+    <div
+      className="relative min-h-120 sm:min-h-140 
+      bg-gradient-to-b from-[#4B2E2B] to-[#A9746E] z-0"
+    >
+      {image &&
+        <img
+          src={image}
+          className="w-0 md:w-[350px] absolute bottom-0 right-0"
+        />}
+      <div
+        className="flex w-full md:w-1/2 flex-col justify-center
+        pt-[5%] pl-6 pr-6 gap-5"
+      >
+        <h1
+          className="text-white font-bold text-2xl sm:text-5xl"
+        >
+          <span className="text-[#FFD700] mr-2">
+            Entrelaçando
+          </span>
+          histórias e estilo em cada
+          <span className="text-[#FFD700] ml-2">
+            atendimento
+          </span>!
+        </h1>
+        <h3 className="text-white text-xl sm:text-2xl font-light mb-6">
+          Muito além da estética, criamos
+          <span className="text-[#FFD700] ml-2">
+            experiências
+          </span>
+        </h3>
+        <ButtonIcon
+          text="Agendar Agora"
+          link="/scheduling"
+          icon={<MoveRight />}
+        />
+      </div>
     </div>
   )
 }
