@@ -18,7 +18,7 @@ export const Banner = ({ image }: BannerProps) => {
         />}
       <div
         className="flex w-full md:w-1/2 flex-col justify-center
-        pt-[5%] pl-6 pr-6 gap-5"
+        pt-[10%] pl-6 pr-6 gap-2"
       >
         <h1
           className="text-white font-bold text-2xl sm:text-5xl"
@@ -31,7 +31,7 @@ export const Banner = ({ image }: BannerProps) => {
             atendimento
           </span>!
         </h1>
-        <h3 className="text-white text-xl sm:text-2xl font-light mb-6">
+        <h3 className="text-white text-xl sm:text-xl font-light mb-6">
           Muito além da estética, criamos
           <span className="text-[#FFD700] ml-2">
             experiências

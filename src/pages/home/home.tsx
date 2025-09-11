@@ -11,7 +11,6 @@ export const Home = () => {
         <p>services</p>
         <p>feedbakcs</p>
         <p>location</p>
-        footer
     </div>
   )
 }
