@@ -2,6 +2,7 @@ import { Banner } from "@/components/banner/banner"
 
 import bannerImg from "@/assets/image_banner.png"
 import { Service } from "@/components/service-component/service"
+import { Feedback } from "@/components/feedbacks/feedback"
 
 export const Home = () => {
   return (
@@ -10,7 +11,7 @@ export const Home = () => {
           image={bannerImg}
         />
         <Service />
-        <p>feedbakcs</p>
+        <Feedback />
         <p>location</p>
     </div>
   )

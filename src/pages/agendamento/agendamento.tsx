@@ -5,6 +5,6 @@ export const Agendamento = () => {
   const { service } = useParams()
 
   return (
-    <div>agendamento {service}</div>
+    <div>agendamento - {service}</div>
   )
 }

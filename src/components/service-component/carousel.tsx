@@ -83,7 +83,7 @@ export const CarouselComponent = () => {
                     {items.map((item) => (
                         <CarouselItem
                             key={item.text}
-                            className="basis-85 h-[460px]
+                            className="basis-88 h-[460px]
                             bg-gradient-to-r from-[#8B5E3C]  to-[#D2B48C] p-0
                         "
                         >
