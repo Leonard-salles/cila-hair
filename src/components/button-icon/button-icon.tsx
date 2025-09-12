@@ -9,7 +9,7 @@ interface ButtonProps {
 export const ButtonIcon = ({ text, link, icon }: ButtonProps) => {
     return (
         <Button
-            className="max-w-90 h-12 rounded-none bg-[#FFD700] hover:max-w-95 hover:bg-[#FFD700"
+            className="w-full max-w-90 h-12 rounded-none bg-[#FFD700] hover:max-w-95 hover:bg-[#FFD700"
         >
             <a
                 href={link}

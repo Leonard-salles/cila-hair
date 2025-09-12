@@ -14,7 +14,7 @@ export const Banner = ({ image }: BannerProps) => {
       {image &&
         <img
           src={image}
-          className="w-0 md:w-[350px] absolute bottom-0 right-0"
+          className="w-0 md:w-[320px] lg:w-[370px] absolute bottom-0 right-0"
         />}
       <div
         className="flex w-full md:w-1/2 flex-col justify-center

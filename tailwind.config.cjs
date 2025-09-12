@@ -4,6 +4,9 @@ module.exports = {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
+    screens: {
+      "min": "370px"
+    },
     extend: {
       fontFamily: {
         // 'inter' será a classe no seu código (ex: font-inter)
