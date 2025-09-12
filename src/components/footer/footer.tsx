@@ -21,7 +21,7 @@ export const Footer = () => {
         <a 
           href="https://www.instagram.com/cilahair_?igsh=MWJmcmJkam1vZGZiaA==" 
           target="_blank"
-          className="text-xl"
+          className="text-xl underline"
         >
           @CilaHair
         </a>
