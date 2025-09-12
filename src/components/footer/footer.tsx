@@ -19,11 +19,11 @@ export const Footer = () => {
           className="w-[32px]"
         />
         <a 
-          href="https://instagram.com.br" 
+          href="https://www.instagram.com/cilahair_?igsh=MWJmcmJkam1vZGZiaA==" 
           target="_blank"
           className="text-xl"
         >
-          @Cila Hair
+          @CilaHair
         </a>
       </div>
 

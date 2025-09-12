@@ -39,6 +39,26 @@ export const CarouselComponent = () => {
             link: "pintura",
             image: pintura
         },
+        {
+            text: "Pintura",
+            link: "pintura",
+            image: pintura
+        },
+        {
+            text: "Pintura",
+            link: "pintura",
+            image: pintura
+        },
+        {
+            text: "Pintura",
+            link: "pintura",
+            image: pintura
+        },
+        {
+            text: "Pintura",
+            link: "pintura",
+            image: pintura
+        },
         // {
         //     text: "Escovação",
         //     link: "escovacao",
