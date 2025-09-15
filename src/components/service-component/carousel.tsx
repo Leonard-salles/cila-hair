@@ -1,7 +1,8 @@
 import { MoveRight } from "lucide-react";
 import { ButtonIcon } from "../button-icon/button-icon";
-import { Carousel, CarouselContent, CarouselItem } from "../ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel";
 import { useEffect, useState } from "react";
+// import Autoplay from "embla-carousel-autoplay"
 
 import trancas from "../../assets/images/trancas.png"
 import dreads from "../../assets/images/dreads.png"
@@ -91,6 +92,10 @@ export const CarouselComponent = () => {
         // },
     ]
 
+    // const plugin = useRef(
+    //     Autoplay({ delay: 2000, stopOnInteraction: true })
+    // )
+
     useEffect(() => {
         setItems(data)
     }, [])
@@ -103,25 +108,25 @@ export const CarouselComponent = () => {
                     {items.map((item) => (
                         <CarouselItem
                             key={item.text}
-                            className="basis-88 h-[460px]
+                            className="basis-70 h-[400px] sm:basis-78 sm:h-[460px]
                             bg-gradient-to-r from-[#8B5E3C]  to-[#D2B48C] p-0
                         "
                         >
-                            <div 
+                            <div
                                 className={`bg-cover bg-center h-full w-full`}
-                                 style={{ backgroundImage: `url('${item.image}')` }}
+                                style={{ backgroundImage: `url('${item.image}')` }}
                             >
                                 <div
                                     className="flex justify-end flex-col gap-7 pb-[20%] pl-[5%] h-full w-full 
-                                bg-[#00000091] opacity-0 hover:opacity-80 transition-all duration-300
+                                xl:bg-[#00000091] xl:opacity-0 hover:opacity-80 transition-all duration-300
                                 "
                                 >
                                     <h1 className="font-semibold text-3xl text-white">{item.text}</h1>
                                     <span className="w-35 hover:w-45 transition-all duration-400">
                                         <ButtonIcon
-                                        text="Agendar"
-                                        link={`/scheduling/${item.link}`}
-                                        icon={<MoveRight />}
+                                            text="Agendar"
+                                            link={`/scheduling/${item.link}`}
+                                            icon={<MoveRight />}
                                         />
                                     </span>
                                 </div>
@@ -130,6 +135,8 @@ export const CarouselComponent = () => {
                     ))}
                 </>}
             </CarouselContent>
+            <CarouselPrevious className="cursor-pointer hover:bg-gray-300" />
+            <CarouselNext className="cursor-pointer hover:bg-gray-300" />
         </Carousel >
     )
 }

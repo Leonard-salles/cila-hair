@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Carousel, CarouselContent, CarouselItem } from "../ui/carousel"
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel"
 
 type feedbackType = {
   name: string,
@@ -48,23 +48,26 @@ export const Feedback = () => {
   return (
     <div
       className="min-h-105 sm:min-h-125 gap-10 h-full
-      bg-gradient-to-t from-[#4B2E2B] to-[#A9746E] mt-15 pl-6 flex flex-col justify-center"
+      p-[50px]
+      bg-gradient-to-t from-[#4B2E2B] to-[#A9746E] mt-15 flex flex-col justify-center"
     >
-      <h1 className="text-white font-bold text-2xl sm:text-3xl pt-5">Veja o que falam de nós!</h1>
+      <h1 className="text-white font-bold text-2xl sm:text-3xl pt-12">Veja o que falam de nós!</h1>
       <Carousel>
         <CarouselContent className="flex gap-7 pb-5">
           {feedbacks && feedbacks.map((feedback) => (
             <CarouselItem
               key={feedback.name}
-              className="basis-80 h-90 bg-white p-6 text-[#4B2E2B] flex flex-col mb-[2%] gap-6"
+              className="basis-65 h-80 md:basis-80 md:h-90 bg-white p-6 pl-10 text-center sm:text-left text-[#4B2E2B] flex flex-col mb-[2%] gap-6"
             >
-              <span className="text-lg font-semibold h-[70%]">
+              <span className="text-md font-semibold h-[70%]">
                 {feedback.message}
               </span>
               <p className="text-md font-medium mb-6">{feedback.name}</p>
             </CarouselItem>
           ))}
         </CarouselContent>
+        <CarouselPrevious className="cursor-pointer" />
+        <CarouselNext className="cursor-pointer" />
       </Carousel>
     </div>
   )
