@@ -14,10 +14,13 @@ export const Contacts = () => {
     }
 
     alert(`Usuario: ${data.name}, messagem: ${data.message}`)
+
+    setName("")
+    setMessage("")
   }
 
   return (
-    <div className="h-full w-full md:w-[50%]">
+    <div className="h-full w-full max-w-[700px] md:w-[50%]">
       <h1 className="text-[#4B2E2B] font-medium text-2xl md:text-3xl">Contatos</h1>
       <section className="flex justify-between flex-col gap-3">
         <div className="flex flex-col gap-6 mt-6 text-[#4B2E2B]">
@@ -36,12 +39,12 @@ export const Contacts = () => {
             <p>example@example.com.br</p>
           </span>
         </div>
-        <div className="flex flex-col gap-4 text-[#4B2E2B] mt-5">
+        <div className="flex flex-col gap-6 text-[#4B2E2B] mt-8">
           <h1 className="text-[#4B2E2B] font-regular text-xl sm:text-2xl">
             Envie uma mensagem
           </h1>
           <form onSubmit={handleSubmit}
-            className="flex gap-3 flex-col w-full"
+            className="flex gap-5 flex-col w-full"
           >
             <label className={`w-full p-2 flex gap-3 rounded-sm border-[#4B2E2B] ${name.length > 0 && "border"}`}>
               <User />
