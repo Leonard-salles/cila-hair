@@ -22,25 +22,25 @@ export const Contacts = () => {
   return (
     <div className="h-full w-full max-w-[700px] md:w-[50%]">
       <h1 className="text-[#4B2E2B] font-medium text-2xl md:text-3xl">Contatos</h1>
-      <section className="flex justify-between flex-col gap-3">
+      <section className="flex flex-col md:justify-between gap-3 xl:gap-20">
         <div className="flex flex-col gap-6 mt-6 text-[#4B2E2B]">
-          <div className="flex gap-8">
-            <span className="flex gap-3 items-center text-lg font-medium">
+          <div className="flex gap-8  lg:text-3xl">
+            <span className="flex gap-3 items-center text-lg lg:text-2xl font-medium">
               <Phone />
               <p>11 1234-5678</p>
             </span>
-            <span className="flex gap-3 items-center text-lg font-medium">
+            <span className="flex gap-3 items-center text-lg lg:text-2xl font-medium">
               <Phone />
               <p>11 1234-5678</p>
             </span>
           </div>
-          <span className="flex gap-3 items-center text-lg font-medium">
+          <span className="flex gap-3 items-center text-lg lg:text-2xl font-medium">
             <Mail />
             <p>example@example.com.br</p>
           </span>
         </div>
         <div className="flex flex-col gap-6 text-[#4B2E2B] mt-8">
-          <h1 className="text-[#4B2E2B] font-regular text-xl sm:text-2xl">
+          <h1 className="text-[#4B2E2B] font-regular text-xl sm:text-3xl">
             Envie uma mensagem
           </h1>
           <form onSubmit={handleSubmit}

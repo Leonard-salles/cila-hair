@@ -15,7 +15,7 @@ export const Map = () => {
                 center={localizacao}
                 zoom={25}
                 scrollWheelZoom={true}
-                className="h-[250px] sm:h-[400px] w-full rounded-sm"
+                className="h-[250px] sm:h-[400px] xl:h-[500px] w-full rounded-sm"
             >
 
                 <TileLayer
