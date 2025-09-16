@@ -37,11 +37,6 @@ export const Banner = ({ image }: BannerProps) => {
             experiências
           </span>
         </h3>
-        <ButtonIcon
-          text="Agendar Agora"
-          link="/scheduling"
-          icon={<MoveRight />}
-        />
       </div>
     </div>
   )

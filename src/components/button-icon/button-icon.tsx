@@ -1,24 +1,21 @@
 import { Button } from "../ui/button"
+import { type ButtonHTMLAttributes, forwardRef } from 'react';
 
-interface ButtonProps {
-    text: string,
-    link: string,
-    icon?: any
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+    text: string;
+    icon?: React.ReactNode;
 }
 
-export const ButtonIcon = ({ text, link, icon }: ButtonProps) => {
+export const ButtonIcon = forwardRef<HTMLButtonElement, ButtonProps>(({ text, icon, ...props }, ref) => {
     return (
         <Button
-            className="w-full max-w-90 h-12 rounded-none bg-[#FFD700] hover:max-w-95 hover:bg-[#FFD700"
+            ref={ref}
+            {...props}
+            className={`w-full cursor-pointer max-w-90 h-12 rounded-none bg-[#FFD700] hover:max-w-95 hover:bg-[#FFD700]
+             ${"flex items-center gap-4 text-[#4B2E2B] text-lg font-semibold"}`}
         >
-            <a
-                href={link}
-                className="w-full flex items-center justify-center gap-4 text-[#4B2E2B]
-                text-lg font-semibold"
-            >
-                {text}
-                {icon && icon}
-            </a>
+            {text}
+            {icon && icon}
         </Button>
     )
-}
+})

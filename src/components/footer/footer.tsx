@@ -1,5 +1,4 @@
 import logo from "@/assets/logo_img.png"
-import  InstagramIcon from "@/assets/instagram-icon.svg"
 import { NavLink } from "react-router-dom"
 
 
@@ -11,23 +10,6 @@ export const Footer = () => {
         <img src={logo} alt="logo" className="w-10 h-10 sm:w-17 sm:h-17 " />
         Cila Hair
       </NavLink>
-
-      <div className="flex  gap-1.5 text-white items-center">
-        <img 
-          src={InstagramIcon} 
-          alt="instagram logo" 
-          className="w-[24px] sm:w-[32px]"
-        />
-        <a 
-          href="https://www.instagram.com/cilahair_?igsh=MWJmcmJkam1vZGZiaA==" 
-          target="_blank"
-          className="text-md md:text-xl hover:underline"
-        >
-          @CilaHair
-        </a>
-      </div>
-
-      <p className="text-white text-md md:text-xl">&copy; Todos os direitos reservados</p>
     </div>
   )
 }

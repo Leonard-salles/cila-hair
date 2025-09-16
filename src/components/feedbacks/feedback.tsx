@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel"
+import { ButtonIcon } from "../button-icon/button-icon"
+import { MessageSquareQuote } from "lucide-react"
+import { Modal } from "../modal/modal"
+import { UserMessager } from "../form-user-message/user-message"
 
 type feedbackType = {
   name: string,
@@ -22,6 +26,10 @@ export const Feedback = () => {
     {
       name: "Ana Paula Ribeiro",
       message: "Simplesmente perfeito! O atendimento é impecável e o espaço é lindo. O tratamento que fiz deixou meu cabelo com um brilho e uma maciez que eu nunca tinha visto. Virei cliente!"
+    },
+    {
+      name: "Beatriz Gomes",
+      message: "Sempre que venho aqui, é uma experiência única. A qualidade dos produtos é excelente e o cuidado que eles têm com cada detalhe faz toda a diferença."
     },
     {
       name: "Beatriz Gomes",
@@ -51,7 +59,19 @@ export const Feedback = () => {
       p-[50px]
       bg-gradient-to-t from-[#4B2E2B] to-[#A9746E] mt-15 flex flex-col justify-center"
     >
-      <h1 className="text-white font-bold text-2xl sm:text-3xl pt-12">Veja o que falam de nós!</h1>
+      <div className="flex flex-col md:flex-row items-baseline gap-4 justify-between">
+        <h1 className="text-white font-bold text-2xl sm:text-3xl  pt-12">Veja o que falam de nós!</h1>
+        <Modal
+          buttonOpen={
+            <ButtonIcon
+              text="Deixe um Feedback"
+              icon={<MessageSquareQuote />}
+            />
+          }
+
+          form={<UserMessager isFeedback />}
+        />
+      </div>
       <Carousel>
         <CarouselContent className="flex gap-7 pb-5">
           {feedbacks && feedbacks.map((feedback) => (

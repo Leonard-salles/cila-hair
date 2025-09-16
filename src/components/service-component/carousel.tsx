@@ -9,6 +9,7 @@ import dreads from "../../assets/images/dreads.png"
 import alisamento from "../../assets/images/alisamento.png"
 import pintura from "../../assets/images/pintura.png"
 
+
 type data = {
     text: string,
     link: string,
@@ -126,8 +127,8 @@ export const CarouselComponent = () => {
                                     <h1 className="font-semibold text-3xl text-white">{item.text}</h1>
                                     <span className="w-35 hover:w-45 transition-all duration-400">
                                         <ButtonIcon
+                                            type="button"
                                             text="Agendar"
-                                            link={`/scheduling/${item.link}`}
                                             icon={<MoveRight />}
                                         />
                                     </span>
