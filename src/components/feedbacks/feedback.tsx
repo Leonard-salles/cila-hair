@@ -13,6 +13,7 @@ type feedbackType = {
 export const Feedback = () => {
 
   const [feedbacks, setFeedbacks] = useState<feedbackType[]>([])
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const feedbackData: feedbackType[] = [
     {
@@ -62,14 +63,15 @@ export const Feedback = () => {
       <div className="flex flex-col md:flex-row items-baseline gap-4 justify-between">
         <h1 className="text-white font-bold text-2xl sm:text-3xl  pt-12">Veja o que falam de nós!</h1>
         <Modal
+          open={isModalOpen}
+          onOpenChange={setIsModalOpen}
           buttonOpen={
             <ButtonIcon
               text="Deixe um Feedback"
               icon={<MessageSquareQuote />}
             />
           }
-
-          form={<UserMessager isFeedback />}
+          form={<UserMessager onSubmissionSuccess={() => setIsModalOpen(false)} />}
         />
       </div>
       <Carousel>

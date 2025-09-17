@@ -6,12 +6,13 @@ import { DialogFooter } from '../ui/dialog'
 interface ModalIbterface {
     buttonOpen: React.ReactNode
     form: React.ReactNode
-    isCarousel: boolean
+    onOpenChange?: (open: boolean) => void
+    open?: boolean;
 }
 
-export const Modal = ({ buttonOpen, form, isCarousel }: ModalIbterface) => {
+export const Modal = ({ buttonOpen, form, onOpenChange, open }: ModalIbterface) => {
     return (
-        <Dialog>
+        <Dialog open={open}  onOpenChange={onOpenChange}>
             <DialogTrigger asChild>
                 {buttonOpen}
             </DialogTrigger>

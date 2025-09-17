@@ -1,8 +1,12 @@
 import { Send, User } from "lucide-react"
 import { useState, type FormEvent } from "react"
 
-export const UserMessager = () => {
 
+interface UserMessagerProps {
+    onSubmissionSuccess: () => void;
+}
+
+export const UserMessager = ({ onSubmissionSuccess }: UserMessagerProps ) => {
     const [name, setName] = useState('')
     const [message, setMessage] = useState('')
 
@@ -17,6 +21,8 @@ export const UserMessager = () => {
         
         setName("")
         setMessage("")
+        
+        onSubmissionSuccess()
     }
 
     return (
