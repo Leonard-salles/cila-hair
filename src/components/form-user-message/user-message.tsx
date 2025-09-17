@@ -30,7 +30,7 @@ export const UserMessager = ({ onSubmissionSuccess }: UserMessagerProps ) => {
         <form onSubmit={handleSubmit}
             className="flex gap-5 flex-col w-[80%] sm:w-full"
         >
-            <label className={`w-full p-2 flex gap-3 rounded-sm border-[#4B2E2B] ${name.length > 0 && "border"}`}>
+            <label className={`w-full p-2 flex gap-3 rounded-sm border sm:border-0 border-[#4B2E2B] ${name.length > 0 && "border"}`}>
                 <User />
                 <input
                     type="text"
