@@ -63,6 +63,8 @@ export const Feedback = () => {
       <div className="flex flex-col md:flex-row items-baseline gap-4 justify-between">
         <h1 className="text-white font-bold text-2xl sm:text-3xl  pt-12">Veja o que falam de nós!</h1>
         <Modal
+          title="Avalie seu atendimento"
+          subTitle="Compartilhe seu feedback e nos ajude a criar uma experiência ainda melhor para você."
           open={isModalOpen}
           onOpenChange={setIsModalOpen}
           buttonOpen={
@@ -72,6 +74,7 @@ export const Feedback = () => {
             />
           }
           form={<UserMessager onSubmissionSuccess={() => setIsModalOpen(false)} />}
+          closeModal={() => {}}
         />
       </div>
       <Carousel>

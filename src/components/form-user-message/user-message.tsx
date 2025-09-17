@@ -28,7 +28,7 @@ export const UserMessager = ({ onSubmissionSuccess }: UserMessagerProps ) => {
     return (
 
         <form onSubmit={handleSubmit}
-            className="flex gap-5 flex-col w-full"
+            className="flex gap-5 flex-col w-[80%] sm:w-full"
         >
             <label className={`w-full p-2 flex gap-3 rounded-sm border-[#4B2E2B] ${name.length > 0 && "border"}`}>
                 <User />
@@ -42,9 +42,8 @@ export const UserMessager = ({ onSubmissionSuccess }: UserMessagerProps ) => {
                 />
             </label>
             <div>
-                <label className={`w-full p-4 flex gap-3 rounded-sm border-[#4B2E2B] border`}>
-                    <input
-                        type="text"
+                <label className={`w-full p-3 flex gap-3 rounded-sm border-[#4B2E2B] border min-h-20 items-center`}>
+                    <textarea
                         placeholder="Escreva sua mensagem"
                         maxLength={250}
                         value={message}
@@ -54,7 +53,7 @@ export const UserMessager = ({ onSubmissionSuccess }: UserMessagerProps ) => {
                     />
                     <button
                         type="submit"
-                        className="hover:cursor-pointer"
+                        className="hover:cursor-pointer h-full"
                     >
                         <Send />
                     </button>

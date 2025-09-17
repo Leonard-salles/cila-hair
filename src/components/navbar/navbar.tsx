@@ -14,7 +14,6 @@ export const NavBar = () => {
       </span>
       <ul className="flex gap-1.5 sm:gap-5 text-[12px] sm:text-xl">
         <li> <NavLink to="/" className={({ isActive }) => `transition-colors duration-300 p-1.5 sm:p-3 text-[#51322F] font-medium hover:bg-[#51322F] hover:text-white ${isActive ? "bg-[#51322F] text-white" : ""}`}>Início</NavLink></li>
-        <li> <NavLink to="/scheduling" className={({ isActive }) => `transition-colors duration-300 p-1.5 sm:p-3 text-[#51322F] font-medium hover:bg-[#51322F] hover:text-white ${isActive ? "bg-[#51322F] text-white" : ""}`}>Agendamentos</NavLink></li>
       </ul>
     </nav>
   )
