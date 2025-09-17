@@ -135,8 +135,8 @@ export const CarouselComponent = () => {
                                 >
                                     <div
                                         className={`flex justify-end flex-col gap-7 pb-[20%] pl-[5%] h-full w-full
-                                    lg:bg-[#00000091] hover:opacity-80 focus:opacity-100 transition-all duration-300
-                                    ${selectedService === item.link ? 'opacity-100 hover:opacity-100' : 'xl:opacity-0'}`}
+                                    lg:bg-[#00000091] xl:opacity-0 hover:opacity-80 focus:opacity-100 transition-all duration-300
+                                    `}
                                     >
                                         <h1 className="font-semibold text-3xl text-white">{item.text}</h1>
                                         <span className="w-35 hover:w-45 transition-all duration-400">
