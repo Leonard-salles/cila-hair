@@ -9,7 +9,7 @@ export const NavBar = () => {
       <span className="flex items-center gap-1 sm:gap-3">
         <NavLink to="/" className="font-serif text-2xl text-[#51322F] sm:text-6xl flex items-center gap-1.5 sm:gap-4 select-none">
           <img src={logo} loading="lazy" alt="logo" className="w-10 h-10 sm:w-19 sm:h-19 " />
-          Cila Hair
+          Cila Braids e Hair
         </NavLink>
       </span>
       <ul className="flex gap-1.5 sm:gap-5 text-[12px] sm:text-xl">
