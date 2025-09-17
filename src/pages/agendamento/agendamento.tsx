@@ -1,10 +1,8 @@
-import { useParams } from 'react-router-dom';
 
 import bgImage from "@/assets/images/bg-image-scheduling.png"
 
 export const Agendamento = () => {
 
-  const { service } = useParams()
 
   return (
     <div className="flex h-[80dvh] items-center md:pr-[5%]">

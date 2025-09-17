@@ -1,5 +1,3 @@
-import { MoveRight } from "lucide-react"
-import { ButtonIcon } from "../button-icon/button-icon"
 
 type BannerProps = {
   image?: any
