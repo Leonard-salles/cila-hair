@@ -2,7 +2,7 @@
 
 export const Agendamento = ({ service } : { service: string }) => {
   return (
-    <div>
+    <div className="w-[80%] sm:w-full">
       Hello - {service}
     </div>
   )
