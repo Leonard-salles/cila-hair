@@ -45,7 +45,7 @@ export const DateComponent = ({ dateValue, changeDate, hour, hourChange }: DateP
                 <CalendarDays />
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-auto overflow-hidden p-0 z-999 bg-gray-200 text-[#4B2E2B]" align="start">
+            <PopoverContent className="w-auto overflow-hidden p-0 z-999 bg-white text-[#4B2E2B]" align="start">
               <Calendar
                 mode="single"
                 selected={dateValue}
