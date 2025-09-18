@@ -18,8 +18,14 @@ interface DateProps {
   hourChange: any
 }
 
-export const Date = ({ dateValue, changeDate, hour, hourChange }: DateProps) => {
+export const DateComponent = ({ dateValue, changeDate, hour, hourChange }: DateProps) => {
   const [open, setOpen] = useState(false)
+
+  const getToday = () => {
+   const today = new Date()
+
+   return today
+  }
 
   return (
     <div className="flex flex-col gap-4 w-full">
@@ -39,7 +45,7 @@ export const Date = ({ dateValue, changeDate, hour, hourChange }: DateProps) => 
                 <CalendarDays />
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-auto overflow-hidden p-0 z-999" align="start">
+            <PopoverContent className="w-auto overflow-hidden p-0 z-999 bg-gray-200 text-[#4B2E2B]" align="start">
               <Calendar
                 mode="single"
                 selected={dateValue}
@@ -49,6 +55,12 @@ export const Date = ({ dateValue, changeDate, hour, hourChange }: DateProps) => 
                   setOpen(false)
                 }}
                 required
+                showOutsideDays
+                // hidden={{before: getToday()}}
+                disabled={{before: getToday()}}
+                classNames={{
+                  day_disabled: "text-slate-500 opacity-100"
+                }}
               />
             </PopoverContent>
           </Popover>

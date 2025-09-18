@@ -14,6 +14,8 @@ export const Feedback = () => {
 
   const [feedbacks, setFeedbacks] = useState<feedbackType[]>([])
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [title, setTitle] = useState<string>("")
+  const [subTitle, setSubTitle] = useState<string>("")
 
   const feedbackData: feedbackType[] = [
     {
@@ -54,6 +56,11 @@ export const Feedback = () => {
     setFeedbacks(feedbackData)
   }, [])
 
+  useEffect(() => {
+    setTitle("Avalie seu atendimento")
+    setSubTitle("Compartilhe seu feedback e nos ajude a criar uma experiência ainda melhor para você.")
+  }, [title])
+
   return (
     <div
       className="min-h-105 sm:min-h-125 gap-10 h-full
@@ -63,8 +70,8 @@ export const Feedback = () => {
       <div className="flex flex-col md:flex-row items-baseline gap-4 justify-between">
         <h1 className="text-white font-bold text-2xl sm:text-3xl  pt-12">Veja o que falam de nós!</h1>
         <Modal
-          title="Avalie seu atendimento"
-          subTitle="Compartilhe seu feedback e nos ajude a criar uma experiência ainda melhor para você."
+          title={title}
+          subTitle={subTitle}
           open={isModalOpen}
           onOpenChange={setIsModalOpen}
           buttonOpen={
@@ -74,8 +81,11 @@ export const Feedback = () => {
               icon={<MessageSquareQuote />}
             />
           }
-          form={<UserMessager onSubmissionSuccess={() => setIsModalOpen(false)} />}
-          closeModal={() => {}}
+          form={<UserMessager
+            onSubmissionSuccess={() => setIsModalOpen(false)}
+            changeTitle={setTitle}
+            changeSubTitle={setSubTitle}
+          />}
         />
       </div>
       <Carousel>

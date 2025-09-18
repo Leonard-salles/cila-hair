@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 
-import { Date } from "../date-component/date";
+import { DateComponent } from "../date-component/date";
 import { ButtonIcon } from "../button-icon/button-icon";
 import { CalendarDays, MoveRight, User } from "lucide-react";
 
@@ -32,16 +32,23 @@ export const Form = ({ service, changeSubmitForm }: FormProps) => {
             hour,
             name,
             whatsapp,
-            birtday
+            birtday,
+            service
         }
-        alert(`Dados recebidos, Data:${data.date} hora: ${data.hour}, nome:${name}, telefone:${whatsapp}, aniversario: ${birtday}`)
+        alert(`Dados recebidos, serviço:${service} data:${data.date} hora: ${data.hour}, nome:${name}, telefone:${whatsapp}, aniversario: ${birtday}`)
         console.log(service)
-        changeSubmitForm("succes")
+        changeSubmitForm("success")
+    }
+
+    const getToday = () => {
+        const today = new Date()
+
+        return today
     }
 
     return (
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            <Date
+            <DateComponent
                 dateValue={date}
                 changeDate={setDate}
                 hour={hour}
@@ -105,6 +112,7 @@ export const Form = ({ service, changeSubmitForm }: FormProps) => {
                                     setOpen(false)
                                 }}
                                 required
+                                disabled={{ after: getToday() }}
                             />
                         </PopoverContent>
                     </Popover>

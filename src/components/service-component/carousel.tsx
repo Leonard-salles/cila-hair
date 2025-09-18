@@ -24,11 +24,14 @@ export const CarouselComponent = () => {
 
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedService, setSelectedService] = useState('');
+    const [title, setTitle] = useState<string>("")
+    const [subTitle, setSubTitle] = useState<string>("")
 
     const openModal = (serviceLink: string) => {
         setSelectedService(serviceLink);
         setIsModalOpen(true);
     };
+
     const data: data[] = [
         {
             text: "Tranças",
@@ -112,6 +115,8 @@ export const CarouselComponent = () => {
 
     useEffect(() => {
         setItems(data)
+        setTitle("Marque uma visita.")
+        setSubTitle("Estamos prontos para cuidar de você. Agende seu horário agora mesmo.")
     }, [])
 
     return (
@@ -159,10 +164,15 @@ export const CarouselComponent = () => {
             </Carousel >
             <Modal
                 open={isModalOpen}
-                title="Marque uma visita"
-                subTitle="Estamos prontos para cuidar de você. Agende seu horário agora mesmo."
+                title={title}
+                subTitle={subTitle}
                 onOpenChange={setIsModalOpen}
-                form={<Agendamento service={selectedService} onSubmissionSuccess={() => setIsModalOpen(false)} />}
+                form={<Agendamento 
+                    service={selectedService} 
+                    onSubmissionSuccess={() => setIsModalOpen(false)}
+                    changeTitle={setTitle}
+                    changeSubTitle={setSubTitle}
+                />}
             />
         </div>
     )
