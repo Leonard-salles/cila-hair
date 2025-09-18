@@ -161,7 +161,7 @@ export const CarouselComponent = () => {
                 title="Marque uma visita"
                 subTitle="Estamos prontos para cuidar de você. Agende seu horário agora mesmo."
                 onOpenChange={setIsModalOpen}
-                form={<Agendamento service={selectedService} />}
+                form={<Agendamento service={selectedService} onSubmissionSuccess={() => setIsModalOpen(false)} />}
                 closeModal={closeModal}
             />
         </div>
