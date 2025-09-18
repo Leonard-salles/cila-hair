@@ -105,10 +105,10 @@ export const CarouselComponent = () => {
     // const plugin = useRef(
     //     Autoplay({ delay: 2000, stopOnInteraction: true })
     // )
-    const closeModal = () => {
-        setIsModalOpen(false);
-        setSelectedService('');
-    };
+    // const closeModal = () => {
+    //     setIsModalOpen(false);
+    //     setSelectedService('');
+    // };
 
     useEffect(() => {
         setItems(data)
