@@ -1,70 +1,69 @@
-"use client"
-
-import * as React from "react"
-import { ChevronDownIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { PopoverPortal } from "@radix-ui/react-popover"
 
-interface DateProps{
-    dateValue: Date | undefined
-    changeDate: any
+import { useState } from "react"
+import { Input } from "../ui/input"
+import { CalendarDays } from "lucide-react"
+
+
+interface DateProps {
+  dateValue: any
+  changeDate: any
+  hour: any;
+  hourChange: any
 }
 
-export const Date = ({ dateValue, changeDate }: DateProps) => {
-  const [open, setOpen] = React.useState(false)
+export const Date = ({ dateValue, changeDate, hour, hourChange }: DateProps) => {
+  const [open, setOpen] = useState(false)
 
   return (
-    <div className="flex gap-4">
-      <div className="flex flex-col gap-3">
-        <Label htmlFor="date-picker" className="px-1">
-          Date
-        </Label>
-        <Popover open={open} onOpenChange={setOpen}>
-          <PopoverTrigger asChild>
-            <Button
-              variant="outline"
-              id="date-picker"
-              className="w-32 justify-between font-normal"
-            >
-              {dateValue ? dateValue.toLocaleDateString() : "Select date"}
-              <ChevronDownIcon />
-            </Button>
-          </PopoverTrigger>
-          <PopoverPortal> {/* Use o Portal aqui */}
-            <PopoverContent className="w-auto overflow-hidden p-0" align="start">
+    <div className="flex flex-col gap-4 w-full">
+      <h1 className="text-lg">
+        Selecione a data e horário
+      </h1>
+      <div className="flex gap-3 flex-wrap">
+        <div className="">
+          <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger asChild>
+              <Button
+                id="date-picker"
+                className="min-w-32 justify-between font-normal text-[#4B2E2B] text-lg 
+                p-2 h-12 bg-[#FFD700] hover:bg-[#f8e265] cursor-pointer rounded-none"
+              >
+                {dateValue ? dateValue : "Selecione a data"}
+                <CalendarDays />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto overflow-hidden p-0 z-999" align="start">
               <Calendar
                 mode="single"
                 selected={dateValue}
                 captionLayout="dropdown"
-                onSelect={(dateValue) => {
-                  changeDate(dateValue)
+                onSelect={(date) => {
+                  changeDate(date.toLocaleDateString())
                   setOpen(false)
                 }}
+                required
               />
             </PopoverContent>
-          </PopoverPortal>
-        </Popover>
-      </div>
-      <div className="flex flex-col gap-3">
-        <Label htmlFor="time-picker" className="px-1">
-          Time
-        </Label>
-        <Input
-          type="time"
-          id="time-picker"
-          step="1"
-          defaultValue="10:30:00"
-          className="bg-background appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
-        />
+          </Popover>
+        </div>
+        <div className="flex flex-col gap-3">
+          <Input
+            type="time"
+            id="time-picker"
+            step="1"
+            value={hour}
+            onChange={e => hourChange(e.target.value)}
+            className="w-full bg-background appearance-none h-12 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
+          />
+        </div>
       </div>
     </div>
   )

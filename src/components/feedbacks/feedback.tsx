@@ -69,6 +69,7 @@ export const Feedback = () => {
           onOpenChange={setIsModalOpen}
           buttonOpen={
             <ButtonIcon
+              className="hover:pr-15"
               text="Deixe um Feedback"
               icon={<MessageSquareQuote />}
             />

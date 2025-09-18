@@ -34,7 +34,7 @@ export const Modal = ({ buttonOpen, form, onOpenChange, open, closeModal, title,
                     <DialogHeader className='w-[85%] sm:w-full'>
                         <DialogTitle className='font-semibold text-left text-[#4B2E2B] text-xl sm:text-2xl xl:text-4xl'>{title}</DialogTitle>
                         {subTitle &&
-                            <DialogDescription className='text-left text-[#4B2E2B] text-sm sm:text-md mb-10 xl:text-lg'>
+                            <DialogDescription className='text-left text-[#4B2E2B] text-sm sm:text-md xl:text-lg'>
                                 {subTitle}
                             </DialogDescription>
                         }
@@ -44,7 +44,7 @@ export const Modal = ({ buttonOpen, form, onOpenChange, open, closeModal, title,
                 {closeModal &&
                     <DialogFooter className='w-[200px]'>
                         <DialogClose asChild>
-                            <ButtonIcon onClick={closeModal} text="Cancelar" />
+                            <ButtonIcon className='w-[90%] hover:w-[90%]' onClick={closeModal} text="Cancelar" />
                         </DialogClose>
                     </DialogFooter>
                 }

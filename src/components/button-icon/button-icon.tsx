@@ -1,3 +1,4 @@
+import { twMerge } from "tailwind-merge";
 import { Button } from "../ui/button"
 import { type ButtonHTMLAttributes, forwardRef } from 'react';
 
@@ -11,8 +12,8 @@ export const ButtonIcon = forwardRef<HTMLButtonElement, ButtonProps>(({ text, ic
         <Button
             ref={ref}
             {...props}
-            className={`w-full cursor-pointer max-w-90 h-12 rounded-none bg-[#FFD700] hover:max-w-95 hover:bg-[#FFD700]
-             ${"flex items-center gap-4 text-[#4B2E2B] text-lg font-semibold"}`}
+            className={twMerge(`cursor-pointer h-12 rounded-none bg-[#FFD700] hover:bg-[#FFD700]
+             ${"flex items-center gap-4 text-[#4B2E2B] text-lg font-semibold"}`, props.className)}
         >
             {text}
             {icon && icon}

@@ -141,6 +141,7 @@ export const CarouselComponent = () => {
                                         <h1 className="font-semibold text-3xl text-white">{item.text}</h1>
                                         <span className="w-35 hover:w-45 transition-all duration-400">
                                             <ButtonIcon
+                                                className="w-full hover:w-[120%]"
                                                 type="button"
                                                 text="Agendar"
                                                 icon={<MoveRight />}
@@ -162,7 +163,6 @@ export const CarouselComponent = () => {
                 subTitle="Estamos prontos para cuidar de você. Agende seu horário agora mesmo."
                 onOpenChange={setIsModalOpen}
                 form={<Agendamento service={selectedService} onSubmissionSuccess={() => setIsModalOpen(false)} />}
-                closeModal={closeModal}
             />
         </div>
     )
