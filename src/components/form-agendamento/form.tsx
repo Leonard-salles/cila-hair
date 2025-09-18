@@ -49,61 +49,70 @@ export const Form = ({ service, changeSubmitForm }: FormProps) => {
             />
 
             <div className="flex flex-col gap-4 text-[#4B2E2B]">
-                <label className="w-full border border-[#4B2E2B] flex gap-3 p-3">
-                    <input
-                        className="outline-none border-none w-full"
-                        required
-                        placeholder="Insira seu Nome"
-                        value={name}
-                        onChange={e => setName(e.target.value)}
-                    />
-                    <User color="#4B2E2B" />
-                </label>
-
-                <label className="w-full border border-[#4B2E2B] flex gap-3 p-3">
-                    <input
-                        className="outline-none border-none w-full"
-                        type="tel"
-                        required
-                        placeholder="Insira seu whatsApp"
-                        value={whatsapp}
-                        onChange={e => setWhatsapp(e.target.value)}
-                    />
-                    <img
-                        src={whatsappIcon}
-                        alt="icone whatsapp"
-                        className="w-[24px]"
-                    />
-                </label>
-
-                <Popover open={open} onOpenChange={setOpen}>
-                    <PopoverTrigger asChild>
-                        <Button
-                            id="date-picker"
-                            className="min-w-32 p-3 justify-between font-normal text-[#4B2E2B] cursor-pointer rounded-none
-                            bg-white hover:bg-white border border-[#4B2E2B] h-13"
-                        >
-                            {birtday ? birtday : "Insira seu aniversário"}
-                            <CalendarDays />
-                        </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto overflow-hidden p-0 z-999" align="start">
-                        <Calendar
-                            mode="single"
-                            selected={birtday}
-                            captionLayout="dropdown"
-                            onSelect={(date) => {
-                                setBirtday(date.toLocaleDateString())
-                                setOpen(false)
-                            }}
+                <div>
+                    <p>Nome</p>
+                    <label className="w-full border border-[#4B2E2B] flex gap-3 p-3">
+                        <input
+                            className="outline-none border-none w-full"
                             required
+                            placeholder="Insira seu Nome"
+                            value={name}
+                            onChange={e => setName(e.target.value)}
                         />
-                    </PopoverContent>
-                </Popover>
+                        <User color="#4B2E2B" />
+                    </label>
+                </div>
+
+                <div>
+                    <p>Número de telefone</p>
+                    <label className="w-full border border-[#4B2E2B] flex gap-3 p-3">
+                        <input
+                            className="outline-none border-none w-full"
+                            type="tel"
+                            required
+                            placeholder="Ex: 1234567890"
+                            value={whatsapp}
+                            onChange={e => setWhatsapp(e.target.value)}
+                        />
+                        <img
+                            src={whatsappIcon}
+                            alt="icone whatsapp"
+                            className="w-[24px]"
+                        />
+                    </label>
+                </div>
+
+                <div>
+                    <p>Data de aniversário</p>
+                    <Popover open={open} onOpenChange={setOpen}>
+                        <PopoverTrigger asChild>
+                            <Button
+                                id="date-picker"
+                                className="min-w-32 p-3 justify-between font-normal text-[#4B2E2B] cursor-pointer rounded-none
+                            bg-white hover:bg-white border border-[#4B2E2B] h-13"
+                            >
+                                {birtday ? birtday : ""}
+                                <CalendarDays />
+                            </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto overflow-hidden p-0 z-999" align="start">
+                            <Calendar
+                                mode="single"
+                                selected={birtday}
+                                captionLayout="dropdown"
+                                onSelect={(date) => {
+                                    setBirtday(date.toLocaleDateString())
+                                    setOpen(false)
+                                }}
+                                required
+                            />
+                        </PopoverContent>
+                    </Popover>
+                </div>
             </div>
 
             <div className="w-full flex flex-col sm:flex-row gap-4 justify-between">
-                <Button 
+                <Button
                     className=" rounded-none h-12 cursor-pointer"
                     onClick={() => changeSubmitForm("cancel")}
                     variant="destructive"

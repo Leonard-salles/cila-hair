@@ -58,6 +58,7 @@ export const Date = ({ dateValue, changeDate, hour, hourChange }: DateProps) => 
           <Input
             type="time"
             id="time-picker"
+            required
             step="1"
             value={hour}
             onChange={e => hourChange(e.target.value)}
