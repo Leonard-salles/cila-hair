@@ -29,7 +29,7 @@ export const DateComponent = ({ dateValue, changeDate, hour, hourChange }: DateP
 
   return (
     <div className="flex flex-col gap-4 w-full">
-      <h1 className="text-lg">
+      <h1 className="text-lg text-[#4B2E2B]">
         Selecione a data e horário
       </h1>
       <div className="flex gap-3 flex-wrap">
