@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from 'react';
+
 import Lottie from 'react-lottie';
 
 interface LottieComponentProps{
