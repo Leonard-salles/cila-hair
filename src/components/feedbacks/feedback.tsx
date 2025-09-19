@@ -59,7 +59,7 @@ export const Feedback = () => {
   useEffect(() => {
     setTitle("Avalie seu atendimento")
     setSubTitle("Compartilhe seu feedback e nos ajude a criar uma experiência ainda melhor para você.")
-  }, [title])
+  }, [])
 
   return (
     <div

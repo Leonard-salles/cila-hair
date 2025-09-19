@@ -1,5 +1,5 @@
 import { MessageSquareHeart, Send, User } from "lucide-react"
-import { useState, type FormEvent } from "react"
+import { useEffect, useState, type FormEvent } from "react"
 import { LottieComponent } from "../lottie-component/lottie";
 
 import feedbackAnimation from "@/assets/fu3nu42FTG.json"
@@ -25,11 +25,16 @@ export const UserMessager = ({ onSubmissionSuccess, changeTitle, changeSubTitle 
 
         alert(`Usuario: ${data.name}, messagem: ${data.message}`)
         setSubmitedType("success")
-        changeTitle("Valeu pelo feedback!")
-        changeSubTitle("Sua opinião é super importante pra gente.")
 
         //posteriormente adicionar casos de erro
     }
+
+    useEffect(() => {
+        if (submitedType === "success") {
+            changeTitle("Sua voz é muito importante para nós!")
+            changeSubTitle("Agradecemos imensamente seu feedback. É através de suas sugestões que podemos construir uma experiência cada vez melhor.")
+        }
+    }, [submitedType])
 
     const closeModal = () => {
         onSubmissionSuccess()
@@ -72,16 +77,17 @@ export const UserMessager = ({ onSubmissionSuccess, changeTitle, changeSubTitle 
                         <p className="text-right">{message.length}/{250}</p>
                     </div>
                     <ButtonIcon
+                        type="submit"
                         text="Enviar"
                         className="hover:bg-[#eee67d]"
                     />
                 </form>
-                :
+                : 
                 <>
                     <div className="flex w-full items-center justify-center">
                         <LottieComponent
                             animation={feedbackAnimation}
-                            className="w-[250px] h-[100px] sm:h-[500px] sm:w-[200px] mt-10 text-center"
+                            className="w-[250px] h-[100px] sm:w-[500px] sm:h-[200px] mt-10 text-center"
                         />
                     </div>
                     <ButtonIcon
