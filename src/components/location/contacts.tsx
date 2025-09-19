@@ -20,6 +20,7 @@ export const Contacts = () => {
               <a
                 className="hover:underline"
                 href="https://wa.me/5511921344113"
+                target="_blank"
               >
                 11 92134-4113
               </a>
