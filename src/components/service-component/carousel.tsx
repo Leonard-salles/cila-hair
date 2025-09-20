@@ -4,15 +4,12 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { useEffect, useState } from "react";
 // import Autoplay from "embla-carousel-autoplay"
 
-import trancas from "../../assets/images/trancas.png"
-import dreads from "../../assets/images/dreads.png"
-import alisamento from "../../assets/images/alisamento.png"
-import pintura from "../../assets/images/pintura.png"
 import { Modal } from "../modal/modal";
 import { Agendamento } from "../form-agendamento/agendamento";
+import { serviceData } from "@/utils/carousel-data/service-data";
 
 
-type data = {
+type DataItem = {
     text: string,
     link: string,
     image: string
@@ -20,7 +17,7 @@ type data = {
 
 export const CarouselComponent = () => {
 
-    const [items, setItems] = useState<data[]>([])
+    const [items, setItems] = useState<DataItem[]>([])
 
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedService, setSelectedService] = useState('');
@@ -32,89 +29,8 @@ export const CarouselComponent = () => {
         setIsModalOpen(true);
     };
 
-    const data: data[] = [
-        {
-            text: "Tranças",
-            link: "trancas",
-            image: trancas
-        },
-        {
-            text: "Alisamento",
-            link: "alisamento",
-            image: alisamento
-        },
-        {
-            text: "Dreads",
-            link: "dreads",
-            image: dreads
-        },
-        {
-            text: "Pintura",
-            link: "pintura",
-            image: pintura
-        },
-        {
-            text: "Pintura",
-            link: "pintura",
-            image: pintura
-        },
-        {
-            text: "Pintura",
-            link: "pintura",
-            image: pintura
-        },
-        {
-            text: "Pintura",
-            link: "pintura",
-            image: pintura
-        },
-        {
-            text: "Pintura",
-            link: "pintura",
-            image: pintura
-        },
-        // {
-        //     text: "Escovação",
-        //     link: "escovacao",
-        //     image: "null"
-        // },
-        // {
-        //     text: "Luzes",
-        //     link: "luzes",
-        //     image: "null"
-        // },
-        // {
-        //     text: "Cilios",
-        //     link: "cilios",
-        //     image: "null"
-        // },
-        // {
-        //     text: "Manicure",
-        //     link: "manicure",
-        //     image: "null"
-        // },
-        // {
-        //     text: "Cortes",
-        //     link: "corte",
-        //     image: "null"
-        // },
-        // {
-        //     text: "Hidratação",
-        //     link: "hidratacao",
-        //     image: "null"
-        // },
-    ]
-
-    // const plugin = useRef(
-    //     Autoplay({ delay: 2000, stopOnInteraction: true })
-    // )
-    // const closeModal = () => {
-    //     setIsModalOpen(false);
-    //     setSelectedService('');
-    // };
-
     useEffect(() => {
-        setItems(data)
+        setItems(serviceData())
         setTitle("Marque uma visita.")
         setSubTitle("Estamos prontos para cuidar de você. Agende seu horário agora mesmo.")
     }, [])
@@ -125,12 +41,12 @@ export const CarouselComponent = () => {
             <Carousel
                 className="w-[82%] sm:w-[98%] xl:w-full m-auto"
             >
-                <CarouselContent className="flex gap-10 lg:gap-15 ml-5 mt-10">
+                <CarouselContent className="gap-10 lg:gap-15 ml-5 mt-10">
                     {items && <>
                         {items.map((item) => (
                             <CarouselItem
                                 key={item.text}
-                                className="basis-50 h-[300px] sm:basis-78 sm:h-[460px]
+                                className="basis-50 h-[300px] sm:basis-80 sm:h-[450px]
                         bg-gradient-to-r from-[#8B5E3C]  to-[#D2B48C] p-0
                         "
                             >

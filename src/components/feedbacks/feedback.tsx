@@ -4,6 +4,7 @@ import { ButtonIcon } from "../button-icon/button-icon"
 import { MessageSquareQuote } from "lucide-react"
 import { Modal } from "../modal/modal"
 import { UserMessager } from "../form-user-message/user-message"
+import { feedbackData } from "@/utils/carousel-data/feedbaks-data"
 
 type feedbackType = {
   name: string,
@@ -17,43 +18,8 @@ export const Feedback = () => {
   const [title, setTitle] = useState<string>("")
   const [subTitle, setSubTitle] = useState<string>("")
 
-  const feedbackData: feedbackType[] = [
-    {
-      name: "Marina Costa",
-      message: "Maravilhoso! A cor do meu cabelo ficou exatamente como eu queria, e a equipe é super atenciosa. Recomendo muito!"
-    },
-    {
-      name: "Sofia",
-      message: "Tranças perfeitas e um atendimento impecável! Adorei a paciência e o cuidado com meu cabelo."
-    },
-    {
-      name: "Ana Paula Ribeiro",
-      message: "Simplesmente perfeito! O atendimento é impecável e o espaço é lindo. O tratamento que fiz deixou meu cabelo com um brilho e uma maciez que eu nunca tinha visto. Virei cliente!"
-    },
-    {
-      name: "Beatriz Gomes",
-      message: "Sempre que venho aqui, é uma experiência única. A qualidade dos produtos é excelente e o cuidado que eles têm com cada detalhe faz toda a diferença."
-    },
-    {
-      name: "Beatriz Gomes",
-      message: "Sempre que venho aqui, é uma experiência única. A qualidade dos produtos é excelente e o cuidado que eles têm com cada detalhe faz toda a diferença."
-    },
-    {
-      name: "Laura Pires",
-      message: "O trabalho ficou lindo, e o melhor: sem sentir dor ou repuxar! O resultado superou minhas expectativas."
-    },
-    {
-      name: "Laura Pires",
-      message: "O trabalho ficou lindo, e o melhor: sem sentir dor ou repuxar! O resultado superou minhas expectativas."
-    },
-    {
-      name: "Laura Pires",
-      message: "O trabalho ficou lindo, e o melhor: sem sentir dor ou repuxar! O resultado superou minhas expectativas."
-    },
-  ]
-
   useEffect(() => {
-    setFeedbacks(feedbackData)
+    setFeedbacks(feedbackData())
   }, [])
 
   useEffect(() => {
@@ -89,7 +55,7 @@ export const Feedback = () => {
         />
       </div>
       <Carousel>
-        <CarouselContent className="flex gap-7 pb-5">
+        <CarouselContent className="gap-7 pb-5">
           {feedbacks && feedbacks.map((feedback) => (
             <CarouselItem
               key={feedback.name}
