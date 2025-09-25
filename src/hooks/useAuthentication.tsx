@@ -1,7 +1,7 @@
 import { db } from "../firebase/config"
 
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, signOut } from "firebase/auth"
-import { useState, useEffect } from "react"
+import { useState } from "react"
 
 // Definindo as interfaces para os dados de entrada das funções
 interface CreateUserData {
@@ -22,17 +22,10 @@ export const useAuthentication = () => {
     // Tipando os estados com 'string | null' para o erro e 'boolean' para o load/cancelled
     const [error, setError] = useState<string | null>(null)
     const [loading, setLoading] = useState<boolean>(false)
-    const [cancelled, setCancelled] = useState<boolean>(false)
 
     const auth = getAuth()
 
     // Função de verificação para o 'cleanup'
-    function checkIfIsCancelled() {
-        if (cancelled) {
-            return true;
-        }
-        return false;
-    }
 
     // Função para criar usuário, agora com a tipagem 'CreateUserData'
     const createUser = async (data: CreateUserData) => {
@@ -98,10 +91,6 @@ export const useAuthentication = () => {
         }
     }
 
-    useEffect(() => {
-        // Renomeado a função para `setCancelled(true)` para melhor clareza
-        return () => setCancelled(true)
-    }, [])
 
     // Retornando os estados e funções com suas devidas tipagens
     return { auth, createUser, error, loading, logout, login }

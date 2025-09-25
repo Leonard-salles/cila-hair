@@ -2,8 +2,6 @@ import { ButtonIcon } from "@/components/button-icon/button-icon"
 import { Eye, EyeClosed, LogIn, User } from "lucide-react"
 import { useState, type FormEvent } from "react"
 
-import CircularProgress from '@mui/material/CircularProgress';
-
 import Alisamento from "@/assets/service-images/alisamento.png"
 import Dreads from "@/assets/service-images/dreads-masculino.png"
 import { useAuthentication } from "@/hooks/useAuthentication"
