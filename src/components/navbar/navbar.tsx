@@ -1,8 +1,13 @@
 import { NavLink } from "react-router-dom"
 
 import logo from "@/assets/logo_img.png"
+import { useAuthValue } from "@/context/auth-context"
+import { UserMenu } from "../user-area/user-menu"
 
 export const NavBar = () => {
+
+  const { user } = useAuthValue()
+
   return (
 
     <nav className="flex justify-between p-2 sm:p-6 min-h-25 items-center">
@@ -14,6 +19,7 @@ export const NavBar = () => {
       </span>
       <ul className="flex gap-1.5 sm:gap-5 text-[12px] sm:text-xl">
         {/* <li> <NavLink to="/" className={({ isActive }) => `transition-colors duration-300 p-1.5 sm:p-3 text-[#51322F] font-medium hover:bg-[#51322F] hover:text-white ${isActive ? "bg-[#51322F] text-white" : ""}`}>Início</NavLink></li> */}
+        { user && <UserMenu />}
       </ul>
     </nav>
   )
