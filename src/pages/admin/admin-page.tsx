@@ -9,6 +9,7 @@ export const AdminPage = () => {
   useEffect(() => {
     setAgendamento(gerarUsuarios(25))
     console.log(gerarUsuarios(25))
+    console.log(agendameto)
   }, [])
 
   return (
