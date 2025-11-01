@@ -70,10 +70,10 @@ export const DateComponent = ({ dateValue, changeDate, hour, hourChange }: DateP
             type="time"
             id="time-picker"
             required
-            step="1"
+            step="1800"
             value={hour}
             onChange={e => hourChange(e.target.value)}
-            className="w-full bg-background appearance-none h-12 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
+            className="w-full bg-background appearance-none h-12"
           />
         </div>
       </div>

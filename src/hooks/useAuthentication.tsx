@@ -91,7 +91,6 @@ export const useAuthentication = () => {
         }
     }
 
-
     // Retornando os estados e funções com suas devidas tipagens
     return { auth, createUser, error, loading, logout, login }
 }

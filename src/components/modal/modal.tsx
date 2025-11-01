@@ -3,7 +3,7 @@ import type React from 'react'
 import { ButtonIcon } from '../button-icon/button-icon'
 import { DialogFooter, DialogHeader } from '../ui/dialog'
 
-interface ModalIbterface {
+interface ModalInterface {
     form: React.ReactNode;
     title?: string;
     subTitle?: string;
@@ -13,7 +13,7 @@ interface ModalIbterface {
     closeModal?: any;
 }
 
-export const Modal = ({ buttonOpen, form, onOpenChange, open, closeModal, title, subTitle }: ModalIbterface) => {
+export const Modal = ({ buttonOpen, form, onOpenChange, open, closeModal, title, subTitle }: ModalInterface) => {
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             {buttonOpen &&
