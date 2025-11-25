@@ -13,11 +13,6 @@ export const feedbackData = () => {
             message: "Tranças perfeitas e um atendimento impecável! Adorei a paciência e o cuidado com meu cabelo."
         },
         {
-            id: 3,
-            name: "Ana Paula Ribeiro",
-            message: "Simplesmente perfeito! O atendimento é impecável e o espaço é lindo. O tratamento que fiz deixou meu cabelo com um brilho e uma maciez que eu nunca tinha visto. Virei cliente!"
-        },
-        {
             id: 4,
             name: "Beatriz Gomes",
             message: "Sempre que venho aqui, é uma experiência única. A qualidade dos produtos é excelente e o cuidado que eles têm com cada detalhe faz toda a diferença."
@@ -36,16 +31,6 @@ export const feedbackData = () => {
             id: 7,
             name: "Renata S",
             message: "Fiz um penteado incrível para um casamento e um tratamento de nutrição. Meu cabelo ficou super brilhante e com movimento."
-        },
-        {
-            id: 8,
-            name: "Beatriz",
-            message: "As tranças ficaram simplesmente maravilhosas, super bem feitas e sem repuxar a raiz. A profissional foi muito paciente e detalhista, e o resultado final me deixou muito feliz. Recebi muitos elogios e as tranças estão super duradouras."
-        },
-        {
-            id: 9,
-            name: "Lua",
-            message: "Fiz um tratamento de reconstrução e meu cabelo está inacreditável, com muito brilho e maciez. O resultado foi imediato e superou todas as minhas expectativas. Recomendo demais!"
         },
         {
             id: 10,
