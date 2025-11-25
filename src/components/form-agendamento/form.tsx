@@ -35,8 +35,8 @@ export const Form = ({ service, changeSubmitForm }: FormProps) => {
         //     birtday,
         //     service
         // }
-        // alert(`Dados recebidos, serviço:${service} data:${data.date} hora: ${data.hour}, nome:${name}, telefone:${whatsapp}, aniversario: ${birtday}`)
-        // console.log(service)
+        // // alert(`Dados recebidos, serviço:${service} data:${data.date} hora: ${data.hour}, nome:${name}, telefone:${whatsapp}, aniversario: ${birtday}`)
+        console.log(service)
         changeSubmitForm("success")
     }
 

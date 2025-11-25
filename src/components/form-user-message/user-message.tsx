@@ -23,7 +23,8 @@ export const UserMessager = ({ onSubmissionSuccess, changeTitle, changeSubTitle 
             message
         }
 
-        alert(`Usuario: ${data.name}, messagem: ${data.message}`)
+        console.log(data)
+        // alert(`Usuario: ${data.name}, messagem: ${data.message}`)
         setSubmitedType("success")
 
         //posteriormente adicionar casos de erro
