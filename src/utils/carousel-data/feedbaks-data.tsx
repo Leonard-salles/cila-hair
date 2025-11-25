@@ -38,11 +38,6 @@ export const feedbackData = () => {
             message: "O salão tem uma agenda flexível, o que me ajuda muito no dia a dia. É fácil agendar e a pontualidade é sempre respeitada. Adoro a praticidade do serviço."
         },
         {
-            id: 11,
-            name: "Claudia",
-            message: "Levei minha filha para o primeiro corte de cabelo e a paciência e carinho da profissional foram incríveis. Ela se sentiu à vontade e o corte ficou lindo. Ganhamos uma cliente fiel!"
-        },
-        {
             id: 12,
             name: "Júlia",
             message: "A profissional de tranças é uma artista, ela fez uma trança que parecia uma obra de arte."

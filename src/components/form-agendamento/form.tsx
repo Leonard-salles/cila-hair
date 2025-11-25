@@ -27,16 +27,16 @@ export const Form = ({ service, changeSubmitForm }: FormProps) => {
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault()
 
-        const data = {
-            date,
-            hour,
-            name,
-            whatsapp,
-            birtday,
-            service
-        }
-        alert(`Dados recebidos, serviço:${service} data:${data.date} hora: ${data.hour}, nome:${name}, telefone:${whatsapp}, aniversario: ${birtday}`)
-        console.log(service)
+        // const data = {
+        //     date,
+        //     hour,
+        //     name,
+        //     whatsapp,
+        //     birtday,
+        //     service
+        // }
+        // alert(`Dados recebidos, serviço:${service} data:${data.date} hora: ${data.hour}, nome:${name}, telefone:${whatsapp}, aniversario: ${birtday}`)
+        // console.log(service)
         changeSubmitForm("success")
     }
 
